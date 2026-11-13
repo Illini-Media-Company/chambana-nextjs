@@ -32,10 +32,10 @@
 
 
 .menu {
-	font-family: futura-pt-bold, sans-serif;
+	font-family: "futura-pt", sans-serif;
 	display: flex;
 	flex-direction: row;
-	font-weight: bold;
+	font-weight: 700;
 	margin-left: auto;
 	margin-right: auto;
 	flex-wrap: wrap;
@@ -121,6 +121,232 @@
 }
 
 .menu > a:hover {
-	background-color: rgb(var(--foreground-rgb));;
-	color: rgb(var(--background-rgb));
-}
+	background-color: #ffffff;
+	color: #111111;
+	border-color: #ff9e18;
+  }
+
+
+/* DESKTOP: screens wider than 768px */
+@media (min-width: 769px) {
+	.navBarContainer {
+	  position: relative;
+	  flex-direction: column;
+	  width: 100%;
+	  max-width: 1300px;
+	  box-sizing: border-box;
+	  margin: 0 auto;
+	  padding: 12px 24px 16px;
+	  gap: 10px;
+	}
+  
+	.logo {
+	  display: block;
+	  width: 250px;
+	  height: auto;
+	  border-radius: 0;
+	}
+  
+	.right {
+	  display: flex;
+	  width: 100%;
+	  min-width: 0;
+	}
+  
+	.socials {
+	  position: absolute;
+	  top: 12px;
+	  right: 24px;
+	  margin: 0;
+	  gap: 14px;
+	  align-items: center;
+	}
+  
+	.menuContainer {
+	  position: static;
+	  width: 100%;
+	  box-sizing: border-box;
+	  margin: 0;
+	  padding: 6px;
+	  border: 0;
+	  border-radius: 36px;
+	  background: #eeeeee;
+	}
+  
+	.menu {
+	  display: flex;
+	  flex-wrap: wrap;
+	  justify-content: center;
+	  gap: 16px;
+	  align-items: center;
+	  margin: 0;
+	  font-size: clamp(16px, 1.6vw, 22px);
+	  font-weight: 700;
+	}
+  
+	.menu > a {
+	  display: inline-flex;
+	  align-items: center;
+	  justify-content: center;
+	  gap: 10px;
+	  padding: 10px 16px;
+	  border: 3px solid transparent;
+	  border-radius: 999px;
+	  background: #ffffff;
+	  color: #111111;
+	  text-decoration: none;
+	  text-transform: lowercase;
+	  white-space: nowrap;
+	  transition: border-color 0.2s, background-color 0.2s;
+	}
+  
+	.menu > a:hover {
+		background: #ffffff;
+		color: #111111;
+		border-color: #ff9e18;
+	  }
+  
+	.menu > a:focus-visible {
+	  outline: 2px solid #111111;
+	  outline-offset: 3px;
+	}
+
+	.navSearch {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		min-width: 52px;
+		min-height: 52px;
+		padding: 6px;
+		box-sizing: border-box;
+		border: 3px solid transparent;
+		border-radius: 999px;
+		background-color: #ffffff;
+	  }
+
+	  .navSearch {
+		color: #111111;
+		transition: border-color 0.2s;
+	  }
+	  
+	  .navSearch:hover {
+		background-color: #ffffff;
+		border-color: #ff9e18;
+	  }
+	  
+	  .navSearch:hover svg {
+		color: #111111;
+	  }
+	  
+  }
+	/* DESKTOP: hide the separate mobile header */
+	@media (min-width: 769px) {
+		.banner {
+		display: none;
+		}
+	}
+	
+	/* MOBILE: logo, icon navigation, and stacked social links */
+	@media (max-width: 768px) {
+		.banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 12px 10px;
+		}
+	
+		.navBarContainer {
+		display: none;
+		}
+	
+		.mobileLogoLink {
+		flex-shrink: 0;
+		}
+	
+		.mobile_logo {
+		display: block;
+		width: clamp(90px, 22vw, 150px);
+		height: auto;
+		}
+	
+		/* Scroll on narrow phones instead of shrinking the buttons */
+		.mobileIconNav {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		min-width: 0;
+		padding: 5px;
+		border-radius: 999px;
+		background: #eeeeee;
+		overflow-x: auto;
+		}
+	
+		.mobileIconNav > a,
+		.mobileMore {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 44px;
+		width: 44px;
+		height: 44px;
+		box-sizing: border-box;
+		padding: 0;
+		border: 2px solid transparent;
+		border-radius: 50%;
+		background: #ffffff;
+		color: #111111;
+		text-decoration: none;
+		cursor: pointer;
+		}
+	
+		/* Keep icons visible; hide the link labels */
+		.mobileIconNav > a > span {
+		display: none;
+		}
+	
+		.mobileSearch {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		min-width: 44px;
+		min-height: 44px;
+		box-sizing: border-box;
+		border: 2px solid transparent;
+		border-radius: 999px;
+		background: #ffffff;
+		color: #111111;
+		}
+	
+		/* Outline on hover, without a permanent selected outline */
+		.mobileIconNav > a:hover,
+		.mobileMore:hover,
+		.mobileSearch:hover {
+		border-color: #ff9e18;
+		}
+	
+		.mobileIconNav > a:focus-visible,
+		.mobileMore:focus-visible,
+		.mobileSearch:focus-within {
+		outline: 2px solid #111111;
+		outline-offset: -2px;
+		}
+	
+		.mobileSocials {
+		display: flex;
+		flex-direction: column;
+		flex-shrink: 0;
+		gap: 4px;
+		}
+	
+		.mobileSocials > a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		color: #111111;
+		}
+	}

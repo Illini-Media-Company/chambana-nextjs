@@ -44,7 +44,6 @@ export default function RootLayout({
         <GoogleAnalytics gaId="G-0R5D8JKT52" />
         <div className={bask.className + " " + styles.header}> 
           <Banner />
-          <hr className={styles.line}/> 
         </div>
         <div className={bask.className + " " + styles.bodyWrap}>
            {children} 

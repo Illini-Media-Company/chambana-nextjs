@@ -75,3 +75,16 @@
 		padding: 0;
 	}
 }
+
+/* DESKTOP: allow a page to customize its column widths.
+   The fallback values preserve the existing layout elsewhere. */
+   @media (min-width: 769px) {
+	.leftContainer {
+	  flex: var(--story-main-flex, 2 1 auto);
+	  min-width: 0;
+	}
+  
+	.rightContainer {
+	  flex: var(--story-sidebar-flex, 1 1 2em);
+	}
+  }

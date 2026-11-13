@@ -1,5 +1,5 @@
 'use client';
-import { Menu, MenuItem } from '@/types/menuItem';
+
 import styles from './mobileMenu.module.css';
 import { menuItems } from '@/app/menuItems';
 import Image from 'next/image'; 
@@ -20,20 +20,26 @@ export function MobileMenu() {
 					/>
 				))}
 
-			<div className={styles.socials}>
-				<a href={'https://www.instagram.com/chambana_eats/'}><Image 
-					height={39}
-					width={39}
-					alt="Instagram"
-					src={'/instagram.png'}
-				/></a>
-				<a href={'https://www.tiktok.com/@chambana_eats?_d=secCgYIASAHKAESPgo8FzCqYeaEL%2FgRHBY3kJOdmU[…]fd9fd0c4b40beff802f38685551d987abfa&language=en&sec_uid=MS4wL'}><Image 
-				height={39}
-				width={39}
-				alt="TikTok"
-				src={'/tiktok.png'}
-				/></a>
-			</div>
+				<li className={styles.socials}>
+					<a href={'https://www.instagram.com/chambana_eats/'}><Image 
+						height={39}
+						width={39}
+						alt="Instagram"
+						src={'/instagram.png'}
+					/></a>
+					<a href={'https://www.facebook.com/p/Chambana-Eats-61565563168253/'}><Image 
+						height={39}
+						width={39}
+						alt="Facebook"
+						src={'/facebook.png'}
+					/></a>
+					<a href={'https://www.tiktok.com/@chambana_eats?_d=secCgYIASAHKAESPgo8FzCqYeaEL%2FgRHBY3kJOdmU[…]fd9fd0c4b40beff802f38685551d987abfa&language=en&sec_uid=MS4wL'}><Image 
+						height={39}
+						width={39}
+						alt="TikTok"
+						src={'/tiktok.png'}
+					/></a>
+				</li>
 			</ul>
 		</div>
 	);

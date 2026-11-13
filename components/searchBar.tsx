@@ -1,13 +1,13 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { useRouter, redirect } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import styles from './searchBar.module.css';
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IconContext } from 'react-icons/lib';
 
 export default function SearchBar() {
     const router = useRouter();
-    const [search, setSearch] = useState<string>();
+    const [search, setSearch] = useState<string>('');
     const [bar, setBar] = useState(false);
     const ref = useRef<any>(null);
     const btnRef = useRef(null);
@@ -26,10 +26,14 @@ export default function SearchBar() {
         };
       }, [ref]);
 
-    const HandleSubmit = (e: any) => {
-        e.preventDefault();
-        window.location.reload();
-        router.push('/search?search=' + search);
+    const HandleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+    
+      const query = search.trim();
+    
+      if (!query) return;
+    
+    router.push('/search?search=' + encodeURIComponent(query));
     }
 
     return (

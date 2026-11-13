@@ -36,7 +36,7 @@
     transition: 0.2s;
 }
 .icon:hover {
-    fill: rgb(var(--primary-rgb));
+    fill: currentColor;
 }
 
 @media (max-width: 768px) {

@@ -1,0 +1,361 @@
+/* RECIPE PAGE: shared typography and spacing */
+.page {
+    padding: 16px;
+    color: #111111;
+    font-family: "futura-pt", sans-serif;
+  }
+  
+  .page a {
+    color: inherit;
+  }
+  
+  .topAd,
+  .sideAd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #d9d9d9;
+    color: #444444;
+    text-align: center;
+  }
+  
+  .topAd {
+    width: min(100%, 728px);
+    min-height: 90px;
+    margin: 0 auto 32px;
+  }
+  
+  /* DESKTOP: article and sidebar */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+  }
+  
+  .article {
+    min-width: 0;
+  }
+  
+  .backLink {
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  
+  .title {
+    margin: 0 0 24px;
+    font-size: clamp(32px, 3.5vw, 54px);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  
+  .badges,
+  .summaryBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .badges > span,
+  .summaryBadges > span,
+  .categories > a {
+    padding: 4px 12px;
+    border: 1px solid #777777;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 14px;
+  }
+  
+  .byline {
+    margin: 24px 0 8px;
+    font-weight: 700;
+  }
+  
+  .previewNotice {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  
+  .jumpLink {
+    display: block;
+    margin: 24px 0;
+    padding: 12px;
+    border: 2px solid #555555;
+    border-radius: 18px;
+    background: #eeeeee;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  
+  .figure {
+    margin: 0;
+  }
+  
+  .heroPlaceholder,
+  .recipeImagePlaceholder,
+  .videoPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: #e3ded5;
+    color: #555047;
+    text-align: center;
+  }
+  
+  .heroPlaceholder {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+  
+  .figure figcaption {
+    margin-top: 6px;
+    text-align: right;
+    font-size: 13px;
+    color: #555555;
+  }
+  
+  .articleText {
+    margin: 24px 0 36px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  
+  /* RECIPE SUMMARY AND CHECKLISTS */
+  .recipeSection {
+    /* Leaves room for the existing sticky desktop header */
+    scroll-margin-top: 260px;
+  }
+  
+  .recipeSummary,
+  .panel {
+    padding: 20px;
+    border-radius: 20px;
+    background: #eeeeee;
+  }
+  
+  .recipeSummary {
+    text-align: center;
+  }
+  
+  .recipeImagePlaceholder {
+    min-height: 150px;
+  }
+  
+  .recipeSummary h2 {
+    margin: 20px 0;
+    font-size: clamp(26px, 2.5vw, 36px);
+    line-height: 1.2;
+  }
+  
+  .summaryBadges {
+    justify-content: center;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  
+  .actions button {
+    padding: 7px 18px;
+    border: 2px solid #bbbbbb;
+    border-radius: 999px;
+    background: #eeeeee;
+    color: #111111;
+    font: inherit;
+    cursor: pointer;
+  }
+  
+  .actions button:hover,
+  .jumpLink:hover {
+    border-color: #ff9e18;
+  }
+  
+  .actions button:focus-visible,
+  .page a:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+  }
+  
+  .status {
+    min-height: 1.5em;
+    margin: 6px 0;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .recipeDetails {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 16px;
+    margin: 20px 0;
+    align-items: start;
+  }
+  
+  .detailsStack {
+    display: grid;
+    gap: 16px;
+  }
+  
+  .panel h3 {
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #333333;
+    font-size: 19px;
+  }
+  
+  .panel p {
+    line-height: 1.5;
+  }
+  
+  .checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .checklist li + li {
+    margin-top: 10px;
+  }
+  
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+  }
+  
+  .checklist input {
+    margin-top: 5px;
+    accent-color: #ff9e18;
+  }
+  
+  .checklist input:checked + span {
+    color: #666666;
+    text-decoration: line-through;
+  }
+  
+  .instructions {
+    margin: 0;
+    padding-left: 24px;
+  }
+  
+  .instructions li {
+    padding-left: 6px;
+  }
+  
+  .instructions li + li {
+    margin-top: 20px;
+  }
+  
+  .instructions li::marker {
+    color: #a85b00;
+    font-weight: 700;
+  }
+  
+  .instructions h4 {
+    margin: 0 0 6px;
+  }
+  
+  .instructions p {
+    margin: 0;
+  }
+  
+  .categories,
+  .moreRecipes {
+    margin-top: 32px;
+  }
+  
+  .categories > a {
+    display: inline-block;
+    text-decoration: none;
+  }
+  
+  /* DESKTOP SIDEBAR */
+  .sidebar {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  
+  .sidebar h2 {
+    margin: 12px 0;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  
+  .newsletter {
+    min-width: 0;
+  }
+  
+  .videoPlaceholder {
+    min-height: 150px;
+  }
+  
+  .sideAd {
+    min-height: 250px;
+  }
+  
+  /* MOBILE: article first, sidebar underneath */
+  @media (max-width: 768px) {
+    .page {
+      padding: 12px;
+    }
+  
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  
+    .topAd {
+      min-height: 70px;
+      margin-bottom: 24px;
+    }
+  
+    .recipeSection {
+      scroll-margin-top: 24px;
+    }
+  
+    .recipeDetails {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .recipeSummary,
+    .panel {
+      padding: 16px;
+    }
+  }
+  
+  /* PRINT: simplify the recipe page */
+  @media print {
+    .topAd,
+    .sidebar,
+    .actionsArea,
+    .backLink,
+    .jumpLink,
+    .moreRecipes {
+      display: none;
+    }
+  
+    .layout,
+    .recipeDetails {
+      display: block;
+    }
+  
+    .page {
+      padding: 0;
+    }
+  
+    .panel {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+  }

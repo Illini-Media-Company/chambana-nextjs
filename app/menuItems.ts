@@ -11,6 +11,11 @@ export const menuItems: MenuItem[] = [
 		href: '/news',
 		newWindow: false,
 	},
+	{
+		title: 'Recipes',
+		href: '/recipes',
+		newWindow: false,
+	},
 	// {
 	// 	title: 'Podcasts',
 	// 	href: '/podcasts',
@@ -27,18 +32,18 @@ export const menuItems: MenuItem[] = [
 	// 	newWindow: false
 	// },
 	{
-		title: 'Donate',
-		href: 'https://illinimedia.org/donate/',
-		newWindow: true,
-	},
-	{
-		title: 'About',
-		href: '/about',
-		newWindow: false,
-	},
-	{
 		title: 'Food Truck Tracker',
 		href: '/foodtruck',
 		newWindow: false,
-	}
+	  },
+	  {
+		title: 'Donate',
+		href: 'https://illinimedia.org/donate/',
+		newWindow: true,
+	  },
+	  {
+		title: 'About',
+		href: '/about',
+		newWindow: false,
+	  },
 ];

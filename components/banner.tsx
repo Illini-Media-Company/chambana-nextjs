@@ -12,65 +12,110 @@ import Image from "next/image";
 import logo from "../public/CE_horiz.svg";
 import logo_mobile from "../public/CE_horiz.svg";
 import SearchBar from "./searchBar";
-import { FaInstagram, FaTiktok } from "react-icons/fa";
 import { IconContext } from "react-icons/lib";
+import { usePathname } from "next/navigation";
+import {
+  FaInstagram,
+  FaTiktok,
+  FaFacebook,
+  FaHome,
+  FaRegNewspaper,
+  FaUtensils,
+  FaTruck,
+  FaDonate,
+  FaInfoCircle,
+} from "react-icons/fa";
 
 export default function Banner() {
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
   return (
     <>
       <div className={styles.banner}>
-        <div
-          onClick={() => setShowMobileMenu(!showMobileMenu)}
-          className={styles.mobileMenuButton}
+        <a href="/" className={styles.mobileLogoLink}>
+          <Image
+            src={logo_mobile}
+            alt="Chambana Eats"
+            height={30}
+            className={styles.mobile_logo}
+          />
+        </a>
+
+        <nav
+          className={styles.mobileIconNav}
+          aria-label="Mobile navigation"
         >
-          {!showMobileMenu && <TfiMenu size={30}/>}
-          {showMobileMenu && <TfiClose size={30}/>}
-        </div>
-        <a href={"/"}>
-            <Image 
-              src={logo_mobile}
-              alt={"mobile logo for Chambana Eats"}
-              height={30}
-              className={styles.mobile_logo}
-            />
+          {menuItems.map((item) => (
+            <DesktopMenuItem key={item.href} item={item} />
+          ))}
+
+          <div className={styles.mobileSearch}>
+            <SearchBar />
+          </div>
+        </nav>
+
+        <div className={styles.mobileSocials}>
+          <a href='https://www.instagram.com/chambanaeats/' aria-label="Instagram">
+            <FaInstagram size={19} />
           </a>
-        <div className={styles.search}>
-          <SearchBar />
+
+          <a href='https://www.facebook.com/p/Chambana-Eats-61565563168253/' aria-label="Facebook">
+            <FaFacebook size={19} />
+          </a>
+
+          <a href='https://www.tiktok.com/@chambanaeats' aria-label="TikTok">
+            <FaTiktok size={19} />
+          </a>
         </div>
       </div>
-      {/*  todo: make this a link to the homepage */}
+
       <div className={styles.navBarContainer}>
-        <a href={"/"}>
+        <a href="/">
+          {/* Display size is controlled by .logo in banner.module.css.
+              Width and height define the image's aspect ratio. */}
           <Image
             src={logo}
-            alt={"Logo for the Chambana Eats"}
+            alt="Chambana Eats"
             width={266.4}
             height={80}
             className={styles.logo}
-          /> 
+          />
         </a>
+
         <div className={styles.right}>
           <NavBar />
 
           <div className={styles.socials}>
-            
-            <a href={'https://www.instagram.com/chambanaeats/'} className={styles.anchor}>
-              <IconContext.Provider value={{className: styles.icon}}>
-                <FaInstagram size={25}/>
+            <a
+              href='https://www.instagram.com/chambanaeats/'
+              className={styles.anchor}
+              aria-label="Instagram"
+            >
+              <IconContext.Provider value={{ className: styles.icon }}>
+                <FaInstagram size={25} />
               </IconContext.Provider>
             </a>
 
-            <a href={'https://www.tiktok.com/@chambanaeats'} className={styles.anchor}>
-              <IconContext.Provider value={{className: styles.icon}}>
-                <FaTiktok size={25} className={styles.icon_png}/>
+            <a
+              href='https://www.facebook.com/p/Chambana-Eats-61565563168253/'
+              className={styles.anchor}
+              aria-label="Facebook"
+            >
+              <IconContext.Provider value={{ className: styles.icon }}>
+                <FaFacebook size={25} />
               </IconContext.Provider>
             </a>
 
+            <a
+              href='https://www.tiktok.com/@chambanaeats'
+              className={styles.anchor}
+              aria-label="TikTok"
+            >
+              <IconContext.Provider value={{ className: styles.icon }}>
+                <FaTiktok size={25} />
+              </IconContext.Provider>
+            </a>
           </div>
         </div>
       </div>
-      {showMobileMenu && <MobileMenu />}
     </>
   );
 }
@@ -82,7 +127,9 @@ function NavBar() {
         {menuItems.map((item, index) => (
           <DesktopMenuItem key={index} item={item} />
         ))}
-        <SearchBar />
+        <div className={styles.navSearch}>
+          <SearchBar />
+        </div>
       </nav>
     </div>
   );
@@ -91,10 +138,40 @@ function NavBar() {
 interface DesktopMenuItemProps {
   item: MenuItem;
 }
+const menuIcons = {
+  Home: FaHome,
+  News: FaRegNewspaper,
+  Recipes: FaUtensils,
+  "Food Truck Tracker": FaTruck,
+  Donate: FaDonate,
+  About: FaInfoCircle,
+};
+
 function DesktopMenuItem({ item }: DesktopMenuItemProps) {
+  const pathname = usePathname() ?? "";
+
+  const isActive =
+    !item.newWindow &&
+    (item.href === "/"
+      ? pathname === "/"
+      : pathname === item.href ||
+        pathname.startsWith(`${item.href}/`));
+
+  const Icon = menuIcons[item.title as keyof typeof menuIcons];
+
   return (
-    <a href={item.href} target={item.newWindow ? "_blank" : "_self"}>
-      {item.title}
-    </a>
+    <Link
+      href={item.href}
+      target={item.newWindow ? "_blank" : "_self"}
+      rel={item.newWindow ? "noopener noreferrer" : undefined}
+      className={isActive ? styles.activeLink : undefined}
+      aria-current={isActive ? "page" : undefined}
+      aria-label={item.title}
+      title={item.title}
+    >
+      {Icon && <Icon size={20} aria-hidden="true" />}
+      <span>{item.title}</span>
+    </Link>
   );
+
 }
