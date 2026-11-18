@@ -67,4 +67,10 @@ async function getBannerAds() {
   return data;
 }
 
-export default { getFeaturedAds, getPageAds, getBannerAds };
+const adsHelper = {
+  getFeaturedAds,
+  getPageAds,
+  getBannerAds,
+};
+
+export default adsHelper;

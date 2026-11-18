@@ -112,7 +112,21 @@ async function getPaginatedStories(filter) {
 async function getStoryBySlug(slug) {
   const groq = `*[_type == "story" && slug.current=='${slug}']{
     title,
-    body,
+    body[]{
+      ...,
+      _type == "image" => {
+        asset->{
+          _id,
+          url,
+          metadata {
+            dimensions {
+              width,
+              height
+            }
+          }
+        }
+      }
+    },
     gallery[] {
       "url": asset->url,
       caption
@@ -122,18 +136,26 @@ async function getStoryBySlug(slug) {
     "imageUrl": poster.asset->url,
     poster,
     description
-  }`
+  }`;
+
   let story;
-  let success = false
+  let success = false;
+
   for (let i = 0; i < 3 && success == false; i++) {
-    story = await client.fetch(groq, {}, {next: {revalidate: 60}});
+    story = await client.fetch(
+      groq,
+      {},
+      { next: { revalidate: 60 } }
+    );
+
     if (story != undefined) {
       success = true;
     }
+
     console.log(i);
   }
-  // const story = await client.fetch(groq, {}, {next: {revalidate: 60}}).then(console.log('success')).catch(err => {console.log('error', err)});
-  return story
+
+  return story;
 }
 
 // tags == "${filter}" &&
@@ -213,4 +235,14 @@ async function getSearchNext(search, published) {
 
   return [result, lastId];
 }
-export default {getFeaturedStories, getHomepageStories, getStoryBySlug, getNextPage, getPaginatedStories, getSearch, getSearchNext}
+const fetchHelper = {
+  getFeaturedStories,
+  getHomepageStories,
+  getStoryBySlug,
+  getNextPage,
+  getPaginatedStories,
+  getSearch,
+  getSearchNext,
+};
+
+export default fetchHelper;

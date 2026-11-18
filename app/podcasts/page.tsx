@@ -2,11 +2,9 @@ import { Metadata } from "next";
 import fetchHelper from "../helpers/fetchStories";
 import adsHelper from "../helpers/fetchAds";
 import shuffle from "../helpers/randomize";
-import styles from "./page.module.css";
-import Podcast from "@/components/embeddedPodcast";
 import FeaturedPodcasts from "@/components/featuredPodcasts";
 import PaginatedScroll from "@/components/PaginatedScroll";
-import parser from "../helpers/parseFeed";
+
 
 export const runtime = 'edge';
 
