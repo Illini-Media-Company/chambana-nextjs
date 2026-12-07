@@ -12,7 +12,7 @@
 	flex-grow: 2;
 	/* border-radius: var(--border-radius); */
 	border-radius: 2px;
-	/* background-color:#e0dedc; */
+	/* background-color: #e0dedc; */
 	background-color: rgb(var(--primary-gray-rgb));
 	gap: 1em;
 	box-shadow: var(--box-shadow);
@@ -41,26 +41,32 @@
 	height: 250px;
 }
 
+/* MOBILE: screens up to 768px */
 @media (max-width: 768px) {
 	.container {
 		flex-direction: column;
 		margin: 0;
 		gap: 1em;
 	}
+
 	.leftContainer {
 		border-radius: 0;
-		padding: 0;
+		margin: 0 12px;
+		padding: 12px;
 	}
+
 	.rightContainer {
 		flex-direction: column-reverse;
 		gap: 1em;
 		align-items: center;
 	}
+
 	.ads {
-		display: none
+		display: none;
 	}
+
 	.carousel {
-		display:flex;
+		display: flex;
 		width: 300px;
 		height: 250px;
 		justify-content: center;

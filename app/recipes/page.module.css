@@ -1,0 +1,151 @@
+/* RECIPES: page heading */
+.pageTitle {
+    margin: 16px 16px 24px;
+    font-family: "futura-pt", sans-serif;
+  }
+  
+  /* DESKTOP: recipe content and right-hand ads */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 3em;
+    margin: 1em 1em 0;
+  }
+  
+  /* RECIPE CARDS: four columns on wide screens */
+  .recipeGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+  }
+  
+  .recipeCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background: #eeeeee;
+    color: #111111;
+    text-decoration: none;
+    font-family: "futura-pt", sans-serif;
+    transition: border-color 0.2s;
+  }
+  
+  .recipeCard:hover {
+    border-color: #ff9e18;
+  }
+  
+  .recipeCard:focus-visible {
+    outline: 3px solid #111111;
+    outline-offset: 3px;
+  }
+  
+  /* Temporary image area */
+  .imagePlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 12px;
+    background: #e3ded5;
+    color: #555047;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .recipeTitle {
+    margin: 12px 0 10px;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  
+  .timeBadge,
+  .viewRecipe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border: 1px solid #555555;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  
+  .description {
+    margin: 14px 0 18px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  
+  .viewRecipe {
+    align-self: center;
+    margin-top: auto;
+  }
+  
+  /* DESKTOP: advertisements */
+  .adColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    width: 300px;
+  }
+  
+  .adSlot {
+    width: 300px;
+    min-height: 250px;
+  }
+  
+  /* SMALL DESKTOP / TABLET: retain comfortable card widths */
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .recipeGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  /* MOBILE: cards first, ads underneath */
+  @media (max-width: 768px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin: 16px;
+    }
+  
+    .recipeGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  
+    .recipeCard {
+      padding: 12px;
+    }
+  
+    .adColumn {
+      justify-self: center;
+      max-width: 100%;
+    }
+  
+    .adSlot {
+      max-width: 100%;
+    }
+  }
+  
+  /* SMALL PHONES: one card per row */
+  @media (max-width: 400px) {
+    .recipeGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
