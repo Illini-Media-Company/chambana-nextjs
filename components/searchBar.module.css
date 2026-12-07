@@ -17,6 +17,7 @@
     animation-duration: 0.4s;
     animation-name: slide-in;
 }
+
 .deletion {
     width: 0px;
     animation-duration: 0.4s;
@@ -24,28 +25,72 @@
 }
 
 @keyframes slide-in {
-    0% {width: 0}
-    100% {width: 130px}
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 130px;
+    }
 }
+
 @keyframes deletion {
-    0% {width: 130px}
-    100% {width: 0px}
+    0% {
+        width: 130px;
+    }
+
+    100% {
+        width: 0px;
+    }
 }
 
 .icon {
     transition: 0.2s;
 }
+
 .icon:hover {
     fill: currentColor;
 }
 
+/* Search button: accessible by mouse, touch, and keyboard */
+.searchToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.searchToggle:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* MOBILE: compact search icon and expandable input */
 @media (max-width: 768px) {
     .icon {
-        height: 30px;
-        width: 30px;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
     }
+
     .submit {
-        padding: 0.05em;
-        gap: 1em;
+        align-items: center;
+        margin: 0;
+        padding: 0 7px;
+        min-height: 40px;
+        gap: 8px;
+    }
+
+    .animation {
+        flex: 0 0 auto;
+        width: 130px;
+        box-sizing: border-box;
     }
 }

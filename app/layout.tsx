@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Baskervville } from "next/font/google";
+import { Baskervville } from "next/font/google";
 import "./globals.css";
 import Banner from "@/components/banner";
 import styles from "./layout.module.css";
-import logo from "@/public/CE_norm.svg"
-import Head from 'next/head';
-import { GoogleAnalytics } from '@next/third-parties/google'
+import logo from "@/public/CE_norm.svg";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
-const bask = Baskervville({subsets: ["latin"], display: "swap", weight: "400"})
+const bask = Baskervville({
+  subsets: ["latin"],
+  display: "swap",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://chambanaeats.com"),
   title: {
     default: "Chambana Eats",
     template: "%s | Chambana Eats",
@@ -31,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const runtime = 'edge';
+export const runtime = "edge";
 
 export default function RootLayout({
   children,
@@ -42,14 +46,23 @@ export default function RootLayout({
     <html lang="en">
       <body className={bask.className + " " + styles.body}>
         <GoogleAnalytics gaId="G-0R5D8JKT52" />
-        <div className={bask.className + " " + styles.header}> 
+
+        <div className={bask.className + " " + styles.header}>
           <Banner />
         </div>
+
         <div className={bask.className + " " + styles.bodyWrap}>
-           {children} 
+          {children}
         </div>
+
         <footer className={styles.foot}>
-          <a href="." className={styles.link}>Chambana Eats</a> • © 2025 <a href="https://illinimedia.org" className={styles.link}>Illini Media Company</a>
+          <a href="/" className={styles.link}>
+            Chambana Eats
+          </a>{" "}
+          • © 2025{" "}
+          <a href="https://illinimedia.org" className={styles.link}>
+            Illini Media Company
+          </a>
         </footer>
       </body>
     </html>

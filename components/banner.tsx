@@ -1,11 +1,7 @@
 "use client";
+
 import styles from "./banner.module.css";
 import Link from "next/link";
-import { BsThreeDots, BsX } from "react-icons/bs";
-import { GiHamburgerMenu } from "react-icons/gi";
-import { useState } from "react";
-import { MobileMenu } from "./MobileMenu";
-import { TfiClose, TfiMenu } from "react-icons/tfi";
 import { MenuItem } from "@/types/menuItem";
 import { menuItems } from "@/app/menuItems";
 import Image from "next/image";
@@ -14,6 +10,7 @@ import logo_mobile from "../public/CE_horiz.svg";
 import SearchBar from "./searchBar";
 import { IconContext } from "react-icons/lib";
 import { usePathname } from "next/navigation";
+import MobileNavScroll from "./MobileNavScroll";
 import {
   FaInstagram,
   FaTiktok,
@@ -39,10 +36,7 @@ export default function Banner() {
           />
         </a>
 
-        <nav
-          className={styles.mobileIconNav}
-          aria-label="Mobile navigation"
-        >
+        <MobileNavScroll>
           {menuItems.map((item) => (
             <DesktopMenuItem key={item.href} item={item} />
           ))}
@@ -50,18 +44,27 @@ export default function Banner() {
           <div className={styles.mobileSearch}>
             <SearchBar />
           </div>
-        </nav>
+        </MobileNavScroll>
 
         <div className={styles.mobileSocials}>
-          <a href='https://www.instagram.com/chambanaeats/' aria-label="Instagram">
+          <a
+            href="https://www.instagram.com/chambanaeats/"
+            aria-label="Instagram"
+          >
             <FaInstagram size={19} />
           </a>
 
-          <a href='https://www.facebook.com/p/Chambana-Eats-61565563168253/' aria-label="Facebook">
+          <a
+            href="https://www.facebook.com/p/Chambana-Eats-61565563168253/"
+            aria-label="Facebook"
+          >
             <FaFacebook size={19} />
           </a>
 
-          <a href='https://www.tiktok.com/@chambanaeats' aria-label="TikTok">
+          <a
+            href="https://www.tiktok.com/@chambanaeats"
+            aria-label="TikTok"
+          >
             <FaTiktok size={19} />
           </a>
         </div>
@@ -85,7 +88,7 @@ export default function Banner() {
 
           <div className={styles.socials}>
             <a
-              href='https://www.instagram.com/chambanaeats/'
+              href="https://www.instagram.com/chambanaeats/"
               className={styles.anchor}
               aria-label="Instagram"
             >
@@ -95,7 +98,7 @@ export default function Banner() {
             </a>
 
             <a
-              href='https://www.facebook.com/p/Chambana-Eats-61565563168253/'
+              href="https://www.facebook.com/p/Chambana-Eats-61565563168253/"
               className={styles.anchor}
               aria-label="Facebook"
             >
@@ -105,7 +108,7 @@ export default function Banner() {
             </a>
 
             <a
-              href='https://www.tiktok.com/@chambanaeats'
+              href="https://www.tiktok.com/@chambanaeats"
               className={styles.anchor}
               aria-label="TikTok"
             >
@@ -127,6 +130,7 @@ function NavBar() {
         {menuItems.map((item, index) => (
           <DesktopMenuItem key={index} item={item} />
         ))}
+
         <div className={styles.navSearch}>
           <SearchBar />
         </div>
@@ -138,6 +142,7 @@ function NavBar() {
 interface DesktopMenuItemProps {
   item: MenuItem;
 }
+
 const menuIcons = {
   Home: FaHome,
   News: FaRegNewspaper,
@@ -154,8 +159,7 @@ function DesktopMenuItem({ item }: DesktopMenuItemProps) {
     !item.newWindow &&
     (item.href === "/"
       ? pathname === "/"
-      : pathname === item.href ||
-        pathname.startsWith(`${item.href}/`));
+      : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
   const Icon = menuIcons[item.title as keyof typeof menuIcons];
 
@@ -173,5 +177,4 @@ function DesktopMenuItem({ item }: DesktopMenuItemProps) {
       <span>{item.title}</span>
     </Link>
   );
-
 }
